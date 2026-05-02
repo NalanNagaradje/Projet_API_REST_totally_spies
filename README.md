@@ -278,12 +278,12 @@ GET http://localhost:5050/organisations
 
 ## 🐳 Docker Hub
 
-L'image Docker du backend exposant notre API est disponible sur Docker Hub :
+L'image Docker du backend exposant notre API est disponible sur Docker Hub : [https://hub.docker.com/r/nalannagaradje/totally-spies-api](https://hub.docker.com/r/nalannagaradje/totally-spies-api)
 
+Commande pour récupérer l'image en local et lancer le conteneur :
 ```bash
-docker pull nalannagaradje/totally-spies-api
+docker run -p 5050:5050 nalannagaradje/totally-spies-api
 ```
-
 ---
 
 ## 👨‍💻 Auteurs de ce projet
