@@ -29,7 +29,7 @@ services:
       DB_PASSWORD: root
       DB_NAME: totally_spies_db
     ports:
-      - "5000:5000"
+      - "5050:5050"
     depends_on:
       database:
         condition: service_healthy
@@ -45,7 +45,7 @@ services:
     ports:
       - "8080:80"
     environment:
-      API_URL: http://api:5000
+      API_URL: http://api:5050
     depends_on:
       - api
     networks:
