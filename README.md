@@ -1,6 +1,6 @@
 # 🕵️‍♀️ Totally Spies API
 
-> API REST de gestion des espions.
+> API REST de gestion des espionnes de l'organisation WOOHP (Totally Spies).
 
 ---
 
@@ -56,23 +56,43 @@ Le projet suit les nombreux principes qu'on a vus en cours.
 
 ---
 
-## 🏗️ Architecture du projet
+## 🏗️ Structure du projet
 
 ```
-totally-spies-api/
-├── backend-api/
-│   ├── main.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── repository.py
-│   └── database.py
-├── frontend-php/
-│   ├── index.php
+Projet_API_REST_totally_spies/
+│
+├── README.md                          # Documentation du projet
+├── .gitignore                         # Fichiers à ignorer
+├── docker-compose.yml                 # Orchestration Docker
+│
+├── backend-api/                       # API FastAPI
+│   ├── Dockerfile                     # Construction image Docker
+│   ├── requirements.txt               # Dépendances Python
+│   ├── main.py                        # Points d'entrée
+│   ├── models.py                      # Modèles SQLAlchemy
+│   ├── schemas.py                     # Schémas Pydantic
+│   ├── repository.py                  # Couche DAO
+│   └── database.py                    # Connexion MySQL
+│
+├── frontend-php/                      # Interface PHP
+│   ├── Dockerfile                     # Construction image Docker
+│   ├── index.php                      # Contrôleur principal
+│   ├── config/
+│   │   └── config.php                 # Configuration API
 │   ├── services/
-│   └── views/
-├── database/
-│   └── 01-init.sql
-└── docker-compose.yml
+│   │   └── SpyService.php             # Appels API
+│   ├── views/                         # Les différentes vues 
+│   │   ├── accueil.php
+│   │   ├── spies.php
+│   │   ├── missions.php
+│   │   ├── gadgets.php
+│   │   └── organisations.php
+│   └── assets/
+│       ├── style.css                  # Feuille de style
+│       └── images/                    # Images du site
+│
+└── database/                          # Pour le serveur de base de BDD
+    └── 01-init.sql                    # Initialisation BDD
 ```
 
 > **💾 Persistance des données** : Le volume Docker (`db_data`) est utilisé pour conserver les données de la base MySQL entre deux redémarrages.
@@ -258,7 +278,7 @@ GET http://localhost:5050/organisations
 
 ## 🐳 Docker Hub
 
-L'image du backend est disponible sur Docker Hub :
+L'image Docker du backend exposant notre API est disponible sur Docker Hub :
 
 ```bash
 docker pull nalannagaradje/totally-spies-api
